@@ -141,6 +141,46 @@ main{padding:0 16px calc(env(safe-area-inset-bottom,0px) + 120px)}main.chk{paddi
 </style>
 
 <style>
+
+/* item sheet */
+.done.row{box-shadow:none;border-radius:0;border-top:1px solid var(--line);margin:0;background:none;padding:12px 2px}
+#cards .catlbl+.row{border-top:0}
+.rowgrp .row:first-child{border-top:0}.rowgrp{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:2px 14px;margin-top:8px}
+.ititle{border-left:4px solid var(--p);padding-left:12px}
+.icat{font-size:13px;font-weight:800;color:var(--p);text-transform:uppercase;letter-spacing:.04em}
+.ititle h2{font-size:26px!important;margin:4px 0 4px!important}
+.xb.wh{background:var(--card);box-shadow:0 2px 10px #0b1f3a26;color:var(--ink);width:52px;height:52px}
+.pbox,.qbox{border:1.5px solid var(--line);border-radius:22px;padding:14px 16px;margin-top:14px;background:var(--card);box-shadow:0 2px 10px #0b1f3a0d}
+.qbox{background:var(--soft)}
+.ptop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.plbl{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.pbig{font-size:38px;font-weight:800;line-height:1.1}.pbig small{font-size:18px;color:var(--muted);font-weight:600}
+.gauge{position:relative;padding-top:34px;margin-top:4px}
+.gmk{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:left .25s}
+.gmk b{font-size:16px;line-height:1.1}.gmk i{width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:12px solid var(--ink);margin-top:2px}
+.gbar{display:flex;height:30px;border-radius:9px;overflow:hidden;border:1.5px solid var(--line)}
+.gr{background:light-dark(#F7D5D9,#5A2430)}.gg{background:#2E9A62}.ga{background:light-dark(#FBE9C7,#4A3A1C)}
+.glab{position:relative;height:22px;margin-top:4px;font-size:13px;font-weight:800;color:var(--muted)}.glab span{position:absolute;left:0;transform:translateX(0)}.glab span+span{transform:translateX(-50%)}
+.qrow{display:grid;grid-template-columns:88px minmax(0,1fr) 88px;gap:10px;align-items:stretch}
+.qb{border:1.5px solid color-mix(in srgb,var(--p) 25%,var(--line));background:light-dark(#E6F0FC,#16304A);color:light-dark(#2A6FDB,#8EC5FF);border-radius:20px;font-size:38px;font-weight:400;min-height:92px}
+.qmid{border:1.5px solid var(--line);background:var(--card);border-radius:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px}
+.qmid>span:first-child{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.qv{display:flex;align-items:baseline;justify-content:center;gap:4px}.qv input{width:72px;border:0;background:transparent;text-align:right;font-size:34px;font-weight:800;outline:none;padding:0}.qv small{font-size:18px;color:var(--muted);font-weight:600}
+.erow{display:flex;gap:10px;margin-top:12px;align-items:stretch}
+.ebox{flex:1;border:1.5px solid var(--line);background:var(--card);border-radius:20px;padding:10px 16px;display:flex;flex-direction:column;justify-content:center;min-height:84px}
+.ebox span{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.ebox input{border:0;background:transparent;font-size:22px;font-weight:800;padding:2px 0;outline:none;width:100%;min-height:36px}
+.dbtn{flex:none;width:120px;border:0;border-radius:20px;background:#2E9A62;color:#fff;font-weight:800;font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:84px}
+.dbtn.nx{background:var(--p);color:var(--pInk);font-size:19px}
+.addlink{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;border:0;background:none;color:light-dark(#2A6FDB,#8EC5FF);font-weight:700;font-size:17px;min-height:50px;margin-top:6px}
+.bq,.bq2{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}.bq>span{flex:1;font-weight:700}
+.bq2 .ebox{min-height:64px;flex:1 1 170px}.bq2 .ebox input{font-size:18px}
+.bq2 .x{width:44px;height:44px;border:0;border-radius:12px;background:var(--redSoft);color:var(--red);font-size:20px}
+.donenote{display:flex;gap:6px;align-items:center;background:var(--amberSoft);color:var(--amber);border-radius:14px;padding:12px 14px;margin-top:12px;font-weight:600;font-size:15.5px}
+.lastl{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:6px 6px 6px 14px;margin-top:12px;font-size:14px;color:var(--muted)}
+.lastl button{border:0;background:var(--card);border-radius:10px;font-weight:700;font-size:14px;padding:8px 12px;min-height:44px;color:var(--p);flex:none}
+.erow.wide .dbtn{width:100%;flex-direction:row;gap:8px;min-height:60px}.bq2 .ebox{flex-basis:100%!important}.bq2{justify-content:flex-end}
+@media(max-width:380px){.qrow{grid-template-columns:70px minmax(0,1fr) 70px}.dbtn{width:100px}}
 /* nav + sheet */
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);padding:6px 8px calc(env(safe-area-inset-bottom,0px) + 6px);z-index:7}
 .nav .wrap{display:flex;justify-content:space-around}
@@ -313,7 +353,7 @@ function home(){
 
 /* ---------- CHECKLISTS list ---------- */
 function checks(){
-  return `<div class="sec"><h2>Choose an asset</h2></div><div class="secsub">Every item starts unverified. Count it, check the expiry, then tap Verify.</div>`+
+  return `<div class="sec"><h2>Choose an asset</h2></div><div class="secsub">Every item starts unverified. Tap an item, count it, check the expiry, then tap Done.</div>`+
   S.assets.map(a=>{const m=a.mod,s=assetState(a.id),h=[...S.history].reverse().find(x=>x.type==='insp'&&x.asset===a.id),d=S.drafts[a.id];
     const n=m?ITEMS.filter(i=>i.module===m).length:0,v=d?Object.values(d.items).filter(x=>x.ok).length:0;
     return `<button class="done" data-a="open" data-asset="${a.id}" style="margin-top:10px;min-height:78px"><div class="nm"><b>${esc(a.id)} · ${esc(m?MODS[m]:'Event medical box')}</b><span>${m?(d?`In progress: ${v}/${n} verified`:h?'Last check '+fmtT(h.at)+' by '+esc(h.by):'Never checked'):'No contents list yet — waiting for PAR list'}</span></div><div class="q"><span class="pill ${s[1]}">${s[0]}</span>${m?`<span class="pill gy">${n} items</span>`:''}</div></button>`}).join('')+`<div class="foot">${FOOT}</div>`;
@@ -323,20 +363,46 @@ function checks(){
 function draft(a){if(!S.drafts[a]){S.drafts[a]={started:Date.now(),by:S.me.name,items:{}};audit('Started inspection of '+a);save()}return S.drafts[a]}
 function lastTxt(i,e){if(!e)return'No previous record';const q=qtyOf(e),m=minExp(e);return`Last confirmed: <b>${q}</b>${m?' · exp '+fmtD(m):''}${e.batches.filter(b=>b.qty>0).length>1?' (+'+(e.batches.filter(b=>b.qty>0).length-1)+' batch)':''}${e.cond&&!tracked(i)?' · '+e.cond:''}`}
 function itemCard(i,a){
-  const d=draft(a).items[i.id]||{},st=stat(i,d),e=S.stock[a]?.[i.id],p=parOf(i);
-  const det=[i.size,i.q?'Q'+i.q:'',i.id].filter(Boolean).join(' · ');
-  if(d.ok)return `<button class="done" id="c-${i.id}" data-a="edit" data-id="${i.id}"><div class="nm"><b>${esc(i.name)}</b><span>${d.qty} of PAR ${p??'?'}${(d.b||[]).filter(b=>b.exp).length?' · exp '+fmtD((d.b||[]).filter(b=>b.exp).map(b=>b.exp).sort()[0]):''}${d.cond&&!tracked(i)?' · '+d.cond:''}</span></div><div class="q"><span class="pill ${st[2]}">${st[0]==='ok'?ic('check',14):''}${st[1]}</span><span class="small muted">Tap to change</span></div></button>`;
-  const q=d.qty??'',b=d.b&&d.b.length?d.b:[{exp:'',qty:''}];
-  const short=p!=null&&q!==''&&q<p?`<div class="err" style="color:var(--amber)">Shortage: ${p-q} (PAR ${p})</div>`:'';
-  let mid='';
-  if(tracked(i)){mid=`<div class="exps">${b.map((x,k)=>`<div class="brow"><input type="date" value="${esc(x.exp||'')}" data-a="exp" data-id="${i.id}" data-k="${k}" aria-label="Expiry date ${k+1}">${b.length>1?`<div class="step sm"><button data-a="bdec" data-id="${i.id}" data-k="${k}" aria-label="Less">−</button><input inputmode="numeric" value="${esc(x.qty)}" data-a="bqty" data-id="${i.id}" data-k="${k}" aria-label="Quantity for this expiry"><button data-a="binc" data-id="${i.id}" data-k="${k}" aria-label="More">+</button></div><button class="x" data-a="brm" data-id="${i.id}" data-k="${k}" aria-label="Remove batch">×</button>`:''}</div>`).join('')}
-    <button class="addb" data-a="badd" data-id="${i.id}">+ Another expiry date (second batch)</button>${i.expiry==='Unclear'?'<div class="note">The original form was unclear for this item — expiry is checked here to be safe.</div>':''}</div>`}
-  else mid=`<div class="seg3">${['Working','Faulty','Missing'].map(c=>`<button class="${d.cond===c?'on':''} ${c[0].toLowerCase()}" data-a="cond" data-id="${i.id}" data-v="${c}">${c}</button>`).join('')}</div>`;
-  return `<div class="ic st-${st[0]}" id="c-${i.id}"><div class="ic-hd"><div class="nm"><b>${esc(i.name)}</b><span>${esc(det)}</span></div><span class="pill par">PAR ${p??esc(i.par_raw||'?')}</span></div>
-  <div class="last"><span>${lastTxt(i,e)}</span>${e?`<button data-a="same" data-id="${i.id}">Copy last</button>`:''}</div>
-  <div class="frow"><span>Actual count</span><div class="step"><button data-a="dec" data-id="${i.id}" aria-label="One less">−</button><input inputmode="numeric" pattern="[0-9]*" value="${esc(q)}" placeholder="–" data-a="qty" data-id="${i.id}" aria-label="Actual quantity"><button data-a="inc" data-id="${i.id}" aria-label="One more">+</button></div></div>
-  ${short}${mid}${i.flags?.length?`<div class="note">Form note: ${esc(i.flags[0])}</div>`:''}<div class="err" id="e-${i.id}"></div>
-  <div class="ic-ft"><span class="pill ${st[2]}">${st[1]}</span><button class="btn pri" data-a="verify" data-id="${i.id}">${ic('check',20)} Verify</button></div></div>`;
+  const d=draft(a).items[i.id]||{},st=stat(i,d),p=parOf(i);
+  const det=d.ok?`${d.qty} of PAR ${p??'?'}${(d.b||[]).filter(x=>x.exp).length?' · exp '+fmtD((d.b||[]).filter(x=>x.exp).map(x=>x.exp).sort()[0]):''}${d.cond&&!tracked(i)?' · '+d.cond:''}`:[i.size,'PAR '+(p??i.par_raw??'?'),i.q?'Q'+i.q:''].filter(Boolean).join(' · ');
+  return `<button class="done row st-${st[0]}" id="c-${i.id}" data-a="item" data-id="${i.id}"><div class="nm"><b>${esc(i.name)}</b><span>${esc(det)}</span></div><div class="q"><span class="pill ${st[2]}">${st[0]==='ok'?ic('check',14):''}${st[1]}</span></div></button>`;
+}
+function gauge(p,q){
+  if(p==null)return '<div class="small muted" style="margin-top:8px">No PAR in the original form — flagged for admin review.</div>';
+  const G=6,max=Math.max(p*2,(q||0)+1,p+1),red=p/max*(100-G),am=100-red-G;
+  const pos=q==null?null:q<p?Math.max(2,q/max*(100-G)):q===p?red+G/2:Math.min(98,red+G+(q-p)/(max-p)*am);
+  return `<div class="gauge">${pos==null?'':`<div class="gmk" style="left:${pos}%"><b>${q} pc</b><i></i></div>`}<div class="gbar"><span class="gr" style="width:${red}%"></span><span class="gg" style="width:${G}%"></span><span class="ga" style="flex:1"></span></div>
+  <div class="glab"><span>0</span><span style="left:${red+G/2}%">PAR ${p}</span></div></div>`;
+}
+function itemSheet(id){
+  const i=BY[id],a=U.asset,d=ent(id),p=parOf(i),e=S.stock[a]?.[id],st=stat(i,d),q=d.qty;
+  const pp=q==null?['Not counted','gy']:p==null?['No PAR','gy']:q<p?['Below PAR · short '+(p-q),'am']:q===p?['Within PAR','ok']:['Above PAR','tl'];
+  const b=d.b&&d.b.length?d.b:[{exp:'',qty:''}];
+  const done=d.ok?`<div class="donenote">${ic('check',18)}<span>Marked done · press <b>Submit</b> to save the inspection</span></div>`:'';
+  const doneBtn=d.ok?`<button class="dbtn nx" data-a="next" data-id="${id}">Next ›</button>`:`<button class="dbtn" data-a="verify" data-id="${id}">${ic('check',26)}<span>Done</span></button>`;
+  let mid;
+  if(tracked(i))mid=`<div class="erow"><label class="ebox"><span>Expiry date</span><input type="date" value="${esc(b[0].exp||'')}" data-a="exp" data-id="${id}" data-k="0" aria-label="Expiry date"></label>${doneBtn}</div>
+   ${b.length>1?b.map((x,k)=>k===0?`<div class="bq"><span>Batch 1 quantity</span><div class="step sm"><button data-a="bdec" data-id="${id}" data-k="0" aria-label="Less">−</button><input inputmode="numeric" value="${esc(x.qty)}" data-a="bqty" data-id="${id}" data-k="0" aria-label="Batch 1 quantity"><button data-a="binc" data-id="${id}" data-k="0" aria-label="More">+</button></div></div>`:
+   `<div class="bq2"><label class="ebox"><span>Batch ${k+1} expiry</span><input type="date" value="${esc(x.exp||'')}" data-a="exp" data-id="${id}" data-k="${k}" aria-label="Batch ${k+1} expiry"></label><div class="step sm"><button data-a="bdec" data-id="${id}" data-k="${k}" aria-label="Less">−</button><input inputmode="numeric" value="${esc(x.qty)}" data-a="bqty" data-id="${id}" data-k="${k}" aria-label="Batch ${k+1} quantity"><button data-a="binc" data-id="${id}" data-k="${k}" aria-label="More">+</button></div><button class="x" data-a="brm" data-id="${id}" data-k="${k}" aria-label="Remove batch ${k+1}">×</button></div>`).join(''):''}
+   <button class="addlink" data-a="badd" data-id="${id}">${ic('plus',18)} Add another expiry date (batch)</button>`;
+  else mid=`<div class="seg3" style="margin-top:12px">${['Working','Faulty','Missing'].map(c=>`<button class="${d.cond===c?'on':''} ${c[0].toLowerCase()}" data-a="cond" data-id="${id}" data-v="${c}">${c}</button>`).join('')}</div><div class="erow wide">${doneBtn}</div>`;
+  const html=(`<div class="sh-hd"><div class="ititle"><div class="icat">${esc(i.cat)}</div><h2>${esc(i.name)}</h2><div class="muted">${esc([i.size,i.q?'Form Q'+i.q:'',i.id,a].filter(Boolean).join(' · '))}</div></div><button class="xb wh" data-a="close" aria-label="Close">×</button></div>
+  <div class="pbox"><div class="ptop"><div><div class="plbl">PAR level</div><div class="pbig">${p??esc(i.par_raw||'?')} <small>${esc(i.unit||'pc')}</small></div></div><span class="pill ${pp[1]}">${pp[0]}</span></div>${gauge(p,q)}</div>
+  <div class="qbox"><div class="qrow"><button class="qb" data-a="dec" data-id="${id}" aria-label="One less">−</button><label class="qmid"><span>Quantity</span><span class="qv"><input inputmode="numeric" pattern="[0-9]*" value="${q??''}" placeholder="–" data-a="qty" data-id="${id}" aria-label="Quantity"><small>${esc(i.unit||'pc')}</small></span></label><button class="qb" data-a="inc" data-id="${id}" aria-label="One more">+</button></div>
+  ${mid}<div class="err" id="e-${id}"></div>${done}</div>
+  <div class="lastl"><span>${lastTxt(i,e)}</span>${e&&!d.ok?`<button data-a="same" data-id="${id}">Copy last</button>`:''}</div>
+  ${i.expiry==='Unclear'?'<div class="note">The original form was unclear for this item — expiry is checked here to be safe.</div>':''}${i.flags?.length?`<div class="note">Form note: ${esc(i.flags[0])}</div>`:''}
+  <div class="small muted" style="margin-top:10px;text-align:center">Status: <span class="pill ${st[2]}">${st[1]}</span></div>`);
+  const sh=$('#sheet .sheet');
+  if(sh&&U.open){const y=sh.scrollTop,ae=document.activeElement,key=ae&&ae.dataset?ae.dataset.a+'|'+(ae.dataset.k||''):null;sh.innerHTML='<div class="grab"></div>'+html;sh.scrollTop=U.open===id?y:0;if(key&&U.open===id){const f=[...sh.querySelectorAll('[data-a]')].find(x=>x.dataset.a+'|'+(x.dataset.k||'')===key);if(f&&f.tagName==='BUTTON')f.focus()}}
+  else sheet(html);
+  U.open=id;
+}
+function nextItem(id){
+  const a=U.asset,d=draft(a),its=assetItems(a).filter(i=>U.cat==='all'||i.cat===U.cat);
+  const k=its.findIndex(i=>i.id===id),order=[...its.slice(k+1),...its.slice(0,k)];
+  const n=order.find(i=>!d.items[i.id]?.ok);
+  if(n)itemSheet(n.id);else{closeSheet();toast('All items done — tap Submit')}
 }
 function check(){
   const a=U.asset,its=assetItems(a),d=draft(a);
@@ -348,13 +414,13 @@ function check(){
   return `<div class="tabs" id="ftabs">${ftabs()}</div>
   <label class="search">${ic('list',20)}<input type="search" id="q" value="${esc(U.q)}" placeholder="Find an item…" aria-label="Find an item"></label>
   <div class="chips" style="margin-top:10px"><button class="chip ${U.cat==='all'?'on':''}" data-a="cat" data-v="all">All</button>${cats.map(c=>`<button class="chip ${U.cat===c?'on':''}" data-a="cat" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>
-  <div id="cards">${l.length?Object.keys(groups).sort().map(k=>`<div class="catlbl">${esc(k)}</div>`+groups[k].map(i=>itemCard(i,a)).join('')).join(''):`<div class="card empty">${U.f==='todo'&&n===its.length?'<b>All items verified</b><br>Review and submit below.':'Nothing here.'}</div>`}</div>
+  <div id="cards">${l.length?Object.keys(groups).sort().map(k=>`<div class="catlbl">${esc(k)}</div><div class="rowgrp">`+groups[k].map(i=>itemCard(i,a)).join('')+'</div>').join(''):`<div class="card empty">${U.f==='todo'&&n===its.length?'<b>All items verified</b><br>Review and submit below.':'Nothing here.'}</div>`}</div>
   <div class="foot">${FOOT}</div>
   <div class="sbar"><div class="wrap"><span class="t">${n===its.length?'All '+its.length+' items verified':'Asset not ready · '+(its.length-n)+' items left to verify'}</span><button class="btn pri" data-a="submit" ${n===its.length?'':'disabled'}>Submit</button></div></div>`;
 }
 function ftabs(){const a=U.asset,d=draft(a),its=assetItems(a),cnt=f=>its.filter(i=>{const s=stat(i,d.items[i.id])[0];return f==='todo'?s==='todo':f==='done'?s!=='todo':f==='issue'?!['todo','ok'].includes(s):true}).length;
   return [['todo','To verify'],['issue','Issues'],['done','Done'],['all','All']].map(([k,t])=>`<button class="${U.f===k?'on':''}" data-a="f" data-v="${k}">${t} ${cnt(k)}</button>`).join('')}
-function refreshCard(id){const ft=$('#ftabs');if(ft)ft.innerHTML=ftabs();const el=$('#c-'+id);if(el){el.outerHTML=itemCard(BY[id],U.asset)}header();const sb=$('.sbar');if(sb){const its=assetItems(U.asset),n=its.filter(i=>draft(U.asset).items[i.id]?.ok).length;sb.querySelector('.t').textContent=n===its.length?'All '+its.length+' items verified':'Asset not ready · '+(its.length-n)+' items left to verify';sb.querySelector('button').disabled=n!==its.length}}
+function refreshCard(id){if(U.open===id&&$('#sheet').innerHTML)itemSheet(id);const ft=$('#ftabs');if(ft)ft.innerHTML=ftabs();const el=$('#c-'+id);if(el){el.outerHTML=itemCard(BY[id],U.asset)}header();const sb=$('.sbar');if(sb){const its=assetItems(U.asset),n=its.filter(i=>draft(U.asset).items[i.id]?.ok).length;sb.querySelector('.t').textContent=n===its.length?'All '+its.length+' items verified':'Asset not ready · '+(its.length-n)+' items left to verify';sb.querySelector('button').disabled=n!==its.length}}
 function ent(id){const d=draft(U.asset);d.items[id]=d.items[id]||{qty:null,b:[{exp:'',qty:''}],cond:null,ok:false};return d.items[id]}
 function verify(id){
   const i=BY[id],d=ent(id),err=m=>{const e=$('#e-'+id);if(e)e.textContent=m};
@@ -365,8 +431,7 @@ function verify(id){
   }
   if(!tracked(i)&&!d.cond)return err('Choose Working, Faulty or Missing.');
   d.ok=true;d.at=Date.now();save();
-  const st=stat(i,d);toast(st[0]==='ok'?'Verified':'Verified · '+st[1]);
-  if(U.f==='todo'){const el=$('#c-'+id);if(el){el.style.transition='opacity .2s';el.style.opacity='0';setTimeout(()=>{el.remove();header();refreshCard('_')},180);return}}
+  const st=stat(i,d);if(st[0]!=='ok')toast('Done · '+st[1]);
   refreshCard(id);
 }
 function submitSheet(){
@@ -479,7 +544,7 @@ function history(){
 
 /* ---------- sheets ---------- */
 function sheet(h){$('#sheet').innerHTML=`<div class="scrim" data-a="scrim"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div></div>`;const f=$('#sheet .xb');if(f)f.focus()}
-function closeSheet(){$('#sheet').innerHTML=''}
+function closeSheet(){const was=U.open;$('#sheet').innerHTML='';U.open=null;if(was&&U.view==='check'){const y=scrollY;render();scrollTo({top:y})}}
 function meSheet(){
   sheet(`<div class="sh-hd"><div><div class="muted">Signed in (demo — real login comes with the server)</div><h2>${esc(S.me.name)}</h2></div><button class="xb" data-a="close" aria-label="Close">×</button></div>
   <div class="field"><span>I am</span>${S.staff.map(s=>`<button class="opt ${S.me.name===s.name?'on':''}" data-a="who" data-v="${esc(s.name)}">${ic('user',20)}<span><b>${esc(s.name)}</b> <span class="muted">· ${esc(s.title)} (fictional)</span></span></button>`).join('')}</div>
@@ -517,7 +582,8 @@ document.addEventListener('click',e=>{
   case'bdec':E.b[k].qty=Math.max(0,(+E.b[k].qty||0)-1);save();refreshCard(id);break;
   case'cond':E.cond=v;save();refreshCard(id);break;
   case'verify':verify(id);break;
-  case'edit':{const d=draft(U.asset).items[id];d.ok=false;save();const el=$('#c-'+id);if(el)el.outerHTML=itemCard(BY[id],U.asset);refreshCard(id);break}
+  case'item':itemSheet(id);break;
+  case'next':nextItem(id);break;
   case'submit':submitSheet();break;
   case'commit':commit();break;
   case'src':{const r=rdraft();if(r.source!==v){r.source=v;r.lines=[];U.rq=''}save();render();break}
@@ -546,7 +612,7 @@ document.addEventListener('input',e=>{
   if(t.id==='rq'){U.rq=t.value;const pos=t.selectionStart;render();const n=$('#rq');n.focus();n.setSelectionRange(pos,pos);return}
   if(t.id==='rc'){rdraft().comment=t.value;save();return}
   if(!a)return;
-  if(a==='qty'){const E=ent(id),v=t.value.replace(/\D/g,'');E.qty=v===''?null:parseInt(v,10);E.ok=false;save();const sh=$('#c-'+id+' .ic-ft .pill');if(sh){sh.className='pill gy';sh.textContent='Not verified'}return}
+  if(a==='qty'){const E=ent(id),v=t.value.replace(/\D/g,'');E.qty=v===''?null:parseInt(v,10);E.ok=false;save();return}
   if(a==='bqty'){const E=ent(id);E.b[k].qty=t.value.replace(/\D/g,'')===''?'':parseInt(t.value,10);save();return}
   if(a==='lq'){const r=rdraft(),l=r.lines[k],mx=qtyOf(S.stock[r.source][l.item]);let v=parseInt(t.value,10)||1;if(v>mx){v=mx;toast('Only '+mx+' in stock')}l.qty=v;save();return}
 });
